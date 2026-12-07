@@ -1,0 +1,77 @@
+
+import java.util.Arrays;
+
+class Booking {
+    private String guestName;
+    private int roomNumber;
+    private String[] services;
+
+    // Parameterized constructor
+    Booking(String guestName, int roomNumber, String[] services) {
+        this.guestName = guestName;
+        this.roomNumber = roomNumber;
+
+        // Defensive copy
+        this.services = Arrays.copyOf(services, services.length);
+    }
+
+    // Getter for guestName
+    public String getGuestName() {
+        return guestName;
+    }
+
+    // Getter for roomNumber
+    public int getRoomNumber() {
+        return roomNumber;
+    }
+
+    // Getter returns a copy of the array
+    public String[] getServices() {
+        return Arrays.copyOf(services, services.length);
+    }
+
+    // Copy constructor
+    Booking(Booking b) {
+        this.guestName = b.guestName;
+        this.roomNumber = b.roomNumber;
+        this.services = Arrays.copyOf(b.services, b.services.length);
+    }
+
+    // Display method
+    void display() {
+        System.out.println("Guest Name: " + guestName);
+        System.out.println("Room Number: " + roomNumber);
+        System.out.println("Services: " + Arrays.toString(services));
+    }
+}
+
+public class BookingTest {
+    public static void main(String[] args) {
+
+        String[] serviceList = {"Spa", "Breakfast", "Swimming"};
+
+        Booking b1 = new Booking("Shopana", 101, serviceList);
+
+        System.out.println("Original Booking:");
+        b1.display();
+
+        // Attempt 1: Modify original array
+        serviceList[0] = "Gym";
+
+        System.out.println("\nAfter modifying original array:");
+        b1.display();
+
+        // Attempt 2: Modify getter array
+        String[] temp = b1.getServices();
+        temp[1] = "Lunch";
+
+        System.out.println("\nAfter modifying getter array:");
+        b1.display();
+
+        // Copy constructor
+        Booking b2 = new Booking(b1);
+
+        System.out.println("\nCopied Booking:");
+        b2.display();
+    }
+}

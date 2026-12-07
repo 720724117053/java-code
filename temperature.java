@@ -41,7 +41,6 @@ class TemperatureGradeProcessor {
                       + (m2 >= 35 ? 1 : 0)
                       + (m3 >= 35 ? 1 : 0);
 
-            50
             boolean pass = average >= 40 &&
                            (m1 >= 35 && m2 >= 35 ||
                             m2 >= 35 && m3 >= 35 ||
