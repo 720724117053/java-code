@@ -1,10 +1,13 @@
 import java.util.Scanner;
 class Main{
     int x,n;
+
     Main(){
         Scanner sc =new Scanner(System.in);
+
         System.out.println("Enter x:");
         x = sc.nextInt();
+
         System.out.println("Enter n:");
         n = sc.nextInt();
     }
