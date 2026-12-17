@@ -24,8 +24,6 @@ class Manager extends Employee {
     double bonusPercentage;
     int teamSize;
 
-    Manager() {
-    }
 
     Manager(int id, String name, double salary,
             double bonus, int team) {
