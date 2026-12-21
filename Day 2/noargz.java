@@ -1,8 +1,6 @@
 import java.util.Scanner;
 class Main{
     int x,n;
-
-    Main(){
         Scanner sc =new Scanner(System.in);
 
         System.out.println("Enter x:");
@@ -10,7 +8,7 @@ class Main{
 
         System.out.println("Enter n:");
         n = sc.nextInt();
-    }
+
 
     public void print()
     {
